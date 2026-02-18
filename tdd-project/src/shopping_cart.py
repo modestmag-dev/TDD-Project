@@ -44,6 +44,9 @@ class ShoppingCart:
     
     def add(self, product):
         """Adds a product to the cart (displaying item name alongside quantity as key-definition pairing)."""
-        self.items[product.name] = 1 # Adds the product to the cart for the first time if it is not there already.
+        if product.name in self.items:
+            self.items[product.name] += 1 # Increments count if the product is already in the cart.
+        else:
+            self.items[product.name] = 1 # Adds the product to the cart for the first time if it is not there already.
 
     # Remember: Only add a method when a test requires it!

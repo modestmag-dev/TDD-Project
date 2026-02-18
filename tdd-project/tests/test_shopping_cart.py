@@ -64,7 +64,6 @@ class TestExercise2_AddingProducts:
         assert cart.item_count() == 1
         assert cart.is_empty() == False
     
-    @pytest.mark.skip(reason="Exercise 2.2")
     def test_add_multiple_different_products(self):
         """Adding multiple products should increase item count accordingly."""
         cart = ShoppingCart()
