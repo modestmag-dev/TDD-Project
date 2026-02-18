@@ -297,7 +297,6 @@ class TestExercise7_BulkDiscounts:
         cart.add(apple, quantity=5)
         assert cart.total() == 12.00
     
-    @pytest.mark.skip(reason="Exercise 7.4")
     def test_bulk_discount_combines_with_cart_discount(self):
         """Bulk discount should apply first, then cart-wide discount."""
         cart = ShoppingCart()
