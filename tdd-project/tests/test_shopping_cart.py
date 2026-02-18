@@ -73,7 +73,6 @@ class TestExercise2_AddingProducts:
         cart.add(banana)
         assert cart.item_count() == 2
     
-    @pytest.mark.skip(reason="Exercise 2.3")
     def test_cart_contains_added_product(self):
         """Cart should be able to check if it contains a product."""
         cart = ShoppingCart()
