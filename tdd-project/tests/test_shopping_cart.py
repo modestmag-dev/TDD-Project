@@ -200,7 +200,6 @@ class TestExercise5_RemovingProducts:
         cart.remove(apple, quantity=10)
         assert cart.contains(apple) == False
     
-    @pytest.mark.skip(reason="Exercise 5.5")
     def test_remove_product_not_in_cart_raises_error(self):
         """Trying to remove a product not in cart should raise ValueError."""
         cart = ShoppingCart()

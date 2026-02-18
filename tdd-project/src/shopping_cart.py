@@ -62,6 +62,9 @@ class ShoppingCart:
     
     def remove(self, product: Product, quantity=1):
         """Removes a product from the cart (decreasing quantity or removing it entirely)."""
+        if product.name not in self.items:
+             raise ValueError(f"{product.name} not in cart") # Raises a ValueError if the product is not in the cart.
+        
         self.items[product.name] -= quantity # Subtracts the quantity of the product by the specified quantity.
 
         if self.items[product.name] <= 0: # If the quantity of the product is less than or equal to 0, it is removed from the cart.
