@@ -273,7 +273,6 @@ class TestExercise6_Discounts:
 class TestExercise7_BulkDiscounts:
     """Buy more, save more!"""
     
-    @pytest.mark.skip(reason="Exercise 7.1")
     def test_bulk_discount_buy_2_get_1_free(self):
         """Buy 2 get 1 free: For every 3 items, 1 is free."""
         cart = ShoppingCart()

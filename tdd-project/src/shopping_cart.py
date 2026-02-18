@@ -101,4 +101,14 @@ class ShoppingCart:
             self.total_cost = round(self.total_cost, 2) # Rounds the total cost after removing the discount to 2 decimal spots (cents).
             self.current_discount = 0 # Resets the current discount to 0 due to its removal.
 
+    def set_bulk_discount(self, product: Product, buy_quantity=0, free_quantity=0):
+        """Sets a bulk discount for a specific product (such as buy 2 get 1 free)."""
+        if buy_quantity <= 0 or free_quantity < 0:
+            raise ValueError("Invalid bulk discount parameters") # Raises ValueError if the buy quantity is less than or equal to 0, or if the free quantity is negative.
+
+        total_quantity = buy_quantity + free_quantity # Gets the total quantity of the buying and free items for the bulk discount.
+        
+        self.total_cost -= free_quantity * product.price # Decreases the total cost by the price of the free item in advance.
+        self.total_cost = round(self.total_cost, 2) # Rounds the total cost after applying the bulk discount to 2 decimal spots (cents).
+
     # Remember: Only add a method when a test requires it!
