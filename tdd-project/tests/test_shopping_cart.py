@@ -175,7 +175,6 @@ class TestExercise5_RemovingProducts:
         cart.remove(apple)
         assert cart.item_count() == 2
     
-    @pytest.mark.skip(reason="Exercise 5.2")
     def test_remove_product_with_quantity(self):
         """Should be able to remove specific quantity."""
         cart = ShoppingCart()
