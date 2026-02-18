@@ -38,13 +38,11 @@ class TestExercise1_EmptyCart:
         cart = ShoppingCart()
         assert cart.is_empty() == True
     
-    @pytest.mark.skip(reason="Exercise 1.2")
     def test_new_cart_has_zero_items(self):
         """A newly created cart should have item_count of 0."""
         cart = ShoppingCart()
         assert cart.item_count() == 0
     
-    @pytest.mark.skip(reason="Exercise 1.3")
     def test_new_cart_has_zero_total(self):
         """A newly created cart should have total of 0."""
         cart = ShoppingCart()
