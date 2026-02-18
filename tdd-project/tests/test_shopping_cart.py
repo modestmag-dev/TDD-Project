@@ -97,7 +97,6 @@ class TestExercise3_CalculatingTotal:
         cart.add(apple)
         assert cart.total() == 1.50
     
-    @pytest.mark.skip(reason="Exercise 3.2")
     def test_total_with_multiple_items(self):
         """Total should be sum of all item prices."""
         cart = ShoppingCart()

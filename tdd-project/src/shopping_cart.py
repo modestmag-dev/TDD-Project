@@ -49,7 +49,7 @@ class ShoppingCart:
         else:
             self.items[product.name] = 1 # Adds the product to the cart for the first time if it is not there already.
 
-        self.total_cost = product.price # Sets total_cost equal to the price of the product added to the cart.
+        self.total_cost += product.price # Increments the total cost by the price of the currently added product.
 
     def contains(self, product):
         """Checks if the cart contains a specific item."""
