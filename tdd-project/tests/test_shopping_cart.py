@@ -208,7 +208,6 @@ class TestExercise5_RemovingProducts:
             cart.remove(apple)
         assert "not in cart" in str(exc_info.value).lower()
     
-    @pytest.mark.skip(reason="Exercise 5.6")
     def test_clear_cart(self):
         """Should be able to clear all items from cart."""
         cart = ShoppingCart()

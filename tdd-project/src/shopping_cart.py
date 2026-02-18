@@ -72,4 +72,9 @@ class ShoppingCart:
     
         self.total_cost -= product.price * quantity # Decreases the total cost by the price of the product times the quantity.
 
+    def clear(self):
+        """Empties the cart of all items."""
+        self.items.clear() # Clears all items from the cart.
+        self.total_cost = 0.0 # Resets the total cost to 0.0.
+
     # Remember: Only add a method when a test requires it!
