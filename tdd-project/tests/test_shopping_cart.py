@@ -281,14 +281,13 @@ class TestExercise7_BulkDiscounts:
         cart.add(apple, quantity=3)
         assert cart.total() == 6.00
     
-    @pytest.mark.skip(reason="Exercise 7.2")
     def test_bulk_discount_applies_multiple_times(self):
         """Bulk discount should apply as many times as possible."""
         cart = ShoppingCart()
         apple = Product("Apple", 3.00)
         cart.set_bulk_discount(apple, buy_quantity=2, free_quantity=1)
         cart.add(apple, quantity=6)
-        assert cart.total() == 12.00
+        assert cart.total() == 12.00   
     
     @pytest.mark.skip(reason="Exercise 7.3")
     def test_bulk_discount_partial_cycle(self):

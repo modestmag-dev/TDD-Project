@@ -29,6 +29,9 @@ class ShoppingCart:
         self.items = {} # Empty dictionary initialized to hold the items for the cart.
         self.total_cost = 0.0 # Initialized price value for the total amount for the shopping kart items.
         self.current_discount = 0 # Initialized discount value for the shopping cart.
+        self.bulk_group_quantity = 0 # Initialized quantity value for the total number of items set up for a bulk discount.
+        self.buying_size = 0 # Initialized quantity value for the number of items that must be bought to receive a bulk discount.
+        self.free_size = 0 # Initialized quantity value for the number of free items received from a bulk discount.
     
     # TODO: Add methods as required by the tests
     def is_empty(self):
@@ -50,6 +53,17 @@ class ShoppingCart:
         else:
             self.items[product.name] = quantity # Adds the product (with proper quantity) to cart if it is not there already.
 
+        # Checks if there are group sizes set for a bulk discount to see if one is set up before running.        
+        if self.buying_size > 0 and self.free_size > 0:
+            
+            # Initializes a counter that increases every time a group of items has had a bulk discount applied to it.
+            products_selected = self.bulk_group_quantity 
+            
+            # While the products handled is less than the quanitiy of a single item, repeat process.
+            while(products_selected < quantity):
+                self.set_bulk_discount(product, self.buying_size, self.free_size) # Self calls for the bulk discount method.
+                products_selected += self.bulk_group_quantity # Increments the products selected by the total group size.
+            
         self.total_cost += product.price * quantity # Adds the total cost by the price of the product multiplied by quantity.
         self.total_cost = round(self.total_cost, 2) # Rounds the total cost to 2 decimal spots (cents), just like real money.
 
@@ -104,9 +118,11 @@ class ShoppingCart:
     def set_bulk_discount(self, product: Product, buy_quantity=0, free_quantity=0):
         """Sets a bulk discount for a specific product (such as buy 2 get 1 free)."""
         if buy_quantity <= 0 or free_quantity < 0:
-            raise ValueError("Invalid bulk discount parameters") # Raises ValueError if the buy quantity is less than or equal to 0, or if the free quantity is negative.
+            raise ValueError("Invalid bulk discount parameters/out of range.") # Raises ValueError if the buy quantity is less than or equal to 0, or if the free quantity is negative.
 
-        total_quantity = buy_quantity + free_quantity # Gets the total quantity of the buying and free items for the bulk discount.
+        self.buying_size = buy_quantity # Sets the buying size for the bulk discount.
+        self.free_size = free_quantity # Sets the free size for the bulk discount.        
+        self.bulk_group_quantity = buy_quantity + free_quantity # Gets the total quantity of the buying and free items for the bulk discount.
         
         self.total_cost -= free_quantity * product.price # Decreases the total cost by the price of the free item in advance.
         self.total_cost = round(self.total_cost, 2) # Rounds the total cost after applying the bulk discount to 2 decimal spots (cents).
