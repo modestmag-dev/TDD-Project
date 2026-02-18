@@ -249,7 +249,6 @@ class TestExercise6_Discounts:
         with pytest.raises(ValueError):
             cart.apply_discount(101)
     
-    @pytest.mark.skip(reason="Exercise 6.4")
     def test_applying_new_discount_replaces_old(self):
         """Applying a new discount should replace the previous one."""
         cart = ShoppingCart()

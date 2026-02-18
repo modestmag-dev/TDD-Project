@@ -28,6 +28,7 @@ class ShoppingCart:
         # TODO: Exercise 1 - Initialize the cart 
         self.items = {} # Empty dictionary initialized to hold the items for the cart.
         self.total_cost = 0.0 # Initialized price value for the total amount for the shopping kart items.
+        self.current_discount = 0 # Initialized discount value for the shopping cart.
     
     # TODO: Add methods as required by the tests
     def is_empty(self):
@@ -85,6 +86,12 @@ class ShoppingCart:
         elif percentage > 100:
             raise ValueError("Discount value too large, percentage must be between 0 and 100") # Raises ValueError if the discount percentage is greater than 100.
         
+        if hasattr(self, 'current_discount') and self.current_discount > 0:
+            self.total_cost /= (1 - self.current_discount / 100) # Removes the previous discount from the total cost if there is one already applied.
+
         self.total_cost *= (1 - percentage / 100) # Applies the percentage discount to the cart total cost.
+        self.total_cost = round(self.total_cost, 2) # Rounds the total cost with the discount to 2 decimal spots (cents).
+
+        self.current_discount = percentage # Updates the current discount so it equals the new percentage.
 
     # Remember: Only add a method when a test requires it!
