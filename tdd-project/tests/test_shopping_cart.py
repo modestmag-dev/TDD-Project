@@ -90,7 +90,6 @@ class TestExercise2_AddingProducts:
 class TestExercise3_CalculatingTotal:
     """Time to calculate money!"""
     
-    @pytest.mark.skip(reason="Exercise 3.1")
     def test_total_with_single_item(self):
         """Total should equal the price of a single item."""
         cart = ShoppingCart()
