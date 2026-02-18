@@ -183,7 +183,6 @@ class TestExercise5_RemovingProducts:
         cart.remove(apple, quantity=3)
         assert cart.item_count() == 2
     
-    @pytest.mark.skip(reason="Exercise 5.3")
     def test_remove_all_of_product(self):
         """Removing all of a product should remove it completely."""
         cart = ShoppingCart()
