@@ -143,7 +143,6 @@ class TestExercise4_Quantities:
         assert cart.item_count() == 5
         assert cart.total() == 7.50
     
-    @pytest.mark.skip(reason="Exercise 4.4")
     def test_get_quantity_of_product(self):
         """Should be able to check quantity of a specific product."""
         cart = ShoppingCart()

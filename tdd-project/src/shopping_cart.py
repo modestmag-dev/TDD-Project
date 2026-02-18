@@ -55,5 +55,9 @@ class ShoppingCart:
     def contains(self, product: Product):
         """Checks if the cart contains a specific item."""
         return product.name in self.items # Returns True if the product is in the cart, otherwise returns False.
+    
+    def get_quantity(self, product: Product):
+        """Returns the quantity of a specified product in the cart."""
+        return self.items.get(product.name) # Returns the product quantity.
 
     # Remember: Only add a method when a test requires it!
