@@ -257,7 +257,6 @@ class TestExercise6_Discounts:
         cart.apply_discount(25)
         assert cart.total() == 75.00
     
-    @pytest.mark.skip(reason="Exercise 6.5")
     def test_remove_discount(self):
         """Should be able to remove the discount."""
         cart = ShoppingCart()

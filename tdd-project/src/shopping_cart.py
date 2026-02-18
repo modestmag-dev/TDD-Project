@@ -94,4 +94,11 @@ class ShoppingCart:
 
         self.current_discount = percentage # Updates the current discount so it equals the new percentage.
 
+    def remove_discount(self):
+        """Removes any applied discount from the total cost."""
+        if hasattr(self, 'current_discount') and self.current_discount > 0:
+            self.total_cost /= (1 - self.current_discount / 100) # Removes the current discount from the total cost if there is one applied.
+            self.total_cost = round(self.total_cost, 2) # Rounds the total cost after removing the discount to 2 decimal spots (cents).
+            self.current_discount = 0 # Resets the current discount to 0 due to its removal.
+
     # Remember: Only add a method when a test requires it!
