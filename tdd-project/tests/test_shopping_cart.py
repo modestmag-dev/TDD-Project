@@ -153,7 +153,6 @@ class TestExercise4_Quantities:
         assert cart.get_quantity(apple) == 3
         assert cart.get_quantity(orange) == 2
     
-    @pytest.mark.skip(reason="Exercise 4.5")
     def test_get_quantity_of_missing_product_returns_zero(self):
         """Getting quantity of product not in cart should return 0."""
         cart = ShoppingCart()

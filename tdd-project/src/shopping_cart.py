@@ -58,6 +58,6 @@ class ShoppingCart:
     
     def get_quantity(self, product: Product):
         """Returns the quantity of a specified product in the cart."""
-        return self.items.get(product.name) # Returns the product quantity.
+        return self.items.get(product.name, 0) # Returns the product quantity if it is in the cart, returns 0 otherwise.
 
     # Remember: Only add a method when a test requires it!
