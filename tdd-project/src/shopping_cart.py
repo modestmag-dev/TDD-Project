@@ -79,6 +79,12 @@ class ShoppingCart:
 
     def apply_discount(self, percentage):
         """Applies a percentage discount to the total cost."""
+        if percentage < 0:
+            raise ValueError("Discount value too small, percentage must be between 0 and 100") # Raises ValueError if the discount percentage is less than 0.
+        
+        elif percentage > 100:
+            raise ValueError("Discount value too large, percentage must be between 0 and 100") # Raises ValueError if the discount percentage is greater than 100.
+        
         self.total_cost *= (1 - percentage / 100) # Applies the percentage discount to the cart total cost.
 
     # Remember: Only add a method when a test requires it!

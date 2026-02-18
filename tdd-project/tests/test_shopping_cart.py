@@ -240,7 +240,6 @@ class TestExercise6_Discounts:
         cart.apply_discount(20)
         assert cart.total() == 80.00
     
-    @pytest.mark.skip(reason="Exercise 6.3")
     def test_discount_percentage_must_be_valid(self):
         """Discount must be between 0 and 100."""
         cart = ShoppingCart()
