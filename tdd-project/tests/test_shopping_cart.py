@@ -167,7 +167,6 @@ class TestExercise4_Quantities:
 class TestExercise5_RemovingProducts:
     """Customers change their minds - let them remove items!"""
     
-    @pytest.mark.skip(reason="Exercise 5.1")
     def test_remove_product_decreases_count(self):
         """Removing a product should decrease item count."""
         cart = ShoppingCart()

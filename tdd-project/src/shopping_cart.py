@@ -59,5 +59,10 @@ class ShoppingCart:
     def get_quantity(self, product: Product):
         """Returns the quantity of a specified product in the cart."""
         return self.items.get(product.name, 0) # Returns the product quantity if it is in the cart, returns 0 otherwise.
+    
+    def remove(self, product: Product):
+        """Removes a product from the cart (decreasing quantity or removing it entirely)."""
+        self.items[product.name] -= 1 # Subtracts the quantity of the product by 1, if in the cart.
+        self.total_cost -= product.price # Decreases the total cost by the price of one product.
 
     # Remember: Only add a method when a test requires it!
