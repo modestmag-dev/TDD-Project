@@ -32,6 +32,7 @@ class ShoppingCart:
         self.bulk_group_quantity = 0 # Initialized quantity value for the total number of items set up for a bulk discount.
         self.buying_size = 0 # Initialized quantity value for the number of items that must be bought to receive a bulk discount.
         self.free_size = 0 # Initialized quantity value for the number of free items received from a bulk discount.
+        self.remaining_quantity = 0 # Initialized quantity value for the number of items that the bulk discount can still be applied to.
     
     # TODO: Add methods as required by the tests
     def is_empty(self):
@@ -57,12 +58,16 @@ class ShoppingCart:
         if self.buying_size > 0 and self.free_size > 0:
             
             # Initializes a counter that increases every time a group of items has had a bulk discount applied to it.
-            products_selected = self.bulk_group_quantity 
+            products_selected = self.bulk_group_quantity
+
+            # Sets the remaining quantity to the overall quantity minus the item amount from one bulk discount sale.
+            self.remaining_quantity = quantity - self.bulk_group_quantity
             
             # While the products handled is less than the quanitiy of a single item, repeat process.
-            while(products_selected < quantity):
+            while(products_selected < quantity and self.remaining_quantity >= self.bulk_group_quantity):
                 self.set_bulk_discount(product, self.buying_size, self.free_size) # Self calls for the bulk discount method.
                 products_selected += self.bulk_group_quantity # Increments the products selected by the total group size.
+                self.remaining_quantity -= self.bulk_group_quantity # Decreases the remaining quantity by the group size.
             
         self.total_cost += product.price * quantity # Adds the total cost by the price of the product multiplied by quantity.
         self.total_cost = round(self.total_cost, 2) # Rounds the total cost to 2 decimal spots (cents), just like real money.

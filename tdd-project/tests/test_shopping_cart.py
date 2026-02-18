@@ -289,7 +289,6 @@ class TestExercise7_BulkDiscounts:
         cart.add(apple, quantity=6)
         assert cart.total() == 12.00   
     
-    @pytest.mark.skip(reason="Exercise 7.3")
     def test_bulk_discount_partial_cycle(self):
         """Extra items beyond complete cycles should be full price."""
         cart = ShoppingCart()
