@@ -120,7 +120,6 @@ class TestExercise3_CalculatingTotal:
 class TestExercise4_Quantities:
     """Real carts need to handle '3 apples' not just 'apple, apple, apple'"""
     
-    @pytest.mark.skip(reason="Exercise 4.1")
     def test_add_product_with_quantity(self):
         """Should be able to add multiple of the same product at once."""
         cart = ShoppingCart()

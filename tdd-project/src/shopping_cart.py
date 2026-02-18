@@ -42,17 +42,17 @@ class ShoppingCart:
         """Returns the total cost of all items in the cart."""
         return self.total_cost # Returns the total cost of all items in the shopping cart.
     
-    def add(self, product):
+    def add(self, product: Product, quantity=1):
         """Adds a product to the cart (displaying item name alongside quantity as key-definition pairing)."""
         if product.name in self.items:
-            self.items[product.name] += 1 # Increments count if the product is already in the cart.
+            self.items[product.name] += quantity # Increments count if the product is already in the cart.
         else:
-            self.items[product.name] = 1 # Adds the product to the cart for the first time if it is not there already.
+            self.items[product.name] = quantity # Adds the product (with proper quantity) to cart if it is not there already.
 
-        self.total_cost += product.price # Increments the total cost by the price of the currently added product.
+        self.total_cost += product.price # Adds the total cost by the price of the product.
         self.total_cost = round(self.total_cost, 2) # Rounds the total cost to 2 decimal spots (cents), just like real money.
 
-    def contains(self, product):
+    def contains(self, product: Product):
         """Checks if the cart contains a specific item."""
         return product.name in self.items # Returns True if the product is in the cart, otherwise returns False.
 
