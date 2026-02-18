@@ -134,7 +134,6 @@ class TestExercise4_Quantities:
         cart.add(apple, quantity=4)
         assert cart.total() == 6.00
     
-    @pytest.mark.skip(reason="Exercise 4.3")
     def test_adding_same_product_increases_quantity(self):
         """Adding the same product twice should combine quantities."""
         cart = ShoppingCart()
