@@ -306,7 +306,6 @@ class TestExercise7_BulkDiscounts:
         cart.apply_discount(10)
         assert cart.total() == 18.00
     
-    @pytest.mark.skip(reason="Exercise 7.5")
     def test_bulk_discount_only_applies_to_specified_product(self):
         """Bulk discount for one product shouldn't affect others."""
         cart = ShoppingCart()
