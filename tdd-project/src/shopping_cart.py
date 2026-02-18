@@ -38,6 +38,8 @@ class ShoppingCart:
         """Returns the total number of items in the cart."""
         return sum(self.items.values()) # Returns the total number of items in the shopping cart.
     
-        
+    def total(self):
+        """Returns the total cost of all items in the cart."""
+        return self.total_cost # Returns the total cost of all items in the shopping cart.
 
     # Remember: Only add a method when a test requires it!
