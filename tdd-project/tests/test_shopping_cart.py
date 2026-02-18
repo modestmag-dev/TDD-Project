@@ -225,7 +225,6 @@ class TestExercise5_RemovingProducts:
 class TestExercise6_Discounts:
     """Everyone loves a good discount!"""
     
-    @pytest.mark.skip(reason="Exercise 6.1")
     def test_apply_percentage_discount(self):
         """Should be able to apply a percentage discount."""
         cart = ShoppingCart()

@@ -77,4 +77,8 @@ class ShoppingCart:
         self.items.clear() # Clears all items from the cart.
         self.total_cost = 0.0 # Resets the total cost to 0.0.
 
+    def apply_discount(self, percentage):
+        """Applies a percentage discount to the total cost."""
+        self.total_cost *= (1 - percentage / 100) # Applies the percentage discount to the cart total cost.
+
     # Remember: Only add a method when a test requires it!
