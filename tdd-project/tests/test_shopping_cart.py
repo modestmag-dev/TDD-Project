@@ -56,7 +56,6 @@ class TestExercise1_EmptyCart:
 class TestExercise2_AddingProducts:
     """Now let's add products to our cart!"""
     
-    @pytest.mark.skip(reason="Exercise 2.1")
     def test_add_single_product(self):
         """Adding a product should increase item count."""
         cart = ShoppingCart()

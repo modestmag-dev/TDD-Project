@@ -41,5 +41,9 @@ class ShoppingCart:
     def total(self):
         """Returns the total cost of all items in the cart."""
         return self.total_cost # Returns the total cost of all items in the shopping cart.
+    
+    def add(self, product):
+        """Adds a product to the cart (displaying item name alongside quantity as key-definition pairing)."""
+        self.items[product.name] = 1 # Adds the product to the cart for the first time if it is not there already.
 
     # Remember: Only add a method when a test requires it!
