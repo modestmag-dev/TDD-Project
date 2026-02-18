@@ -50,6 +50,7 @@ class ShoppingCart:
             self.items[product.name] = 1 # Adds the product to the cart for the first time if it is not there already.
 
         self.total_cost += product.price # Increments the total cost by the price of the currently added product.
+        self.total_cost = round(self.total_cost, 2) # Rounds the total cost to 2 decimal spots (cents), just like real money.
 
     def contains(self, product):
         """Checks if the cart contains a specific item."""

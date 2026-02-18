@@ -105,7 +105,6 @@ class TestExercise3_CalculatingTotal:
         cart.add(Product("Orange", 2.00))
         assert cart.total() == 4.25
     
-    @pytest.mark.skip(reason="Exercise 3.3")
     def test_total_rounds_to_two_decimal_places(self):
         """Total should be rounded to 2 decimal places (cents)."""
         cart = ShoppingCart()
