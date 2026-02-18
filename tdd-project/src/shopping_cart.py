@@ -25,8 +25,12 @@ class ShoppingCart:
     
     def __init__(self):
         """Initialize an empty shopping cart."""
-        # TODO: Exercise 1 - Initialize the cart
-        pass
+        # TODO: Exercise 1 - Initialize the cart 
+        self.items = {} # Empty dictionary initialized to hold the items for the cart.
+        self.total = 0.0 # Initialized price value for the total amount for the shopping kart items.
     
     # TODO: Add methods as required by the tests
+    def is_empty(self):
+        """Indicates if shopping cart is empty or not."""
+        return not self.items
     # Remember: Only add a method when a test requires it!

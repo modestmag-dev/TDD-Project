@@ -33,7 +33,6 @@ from src.shopping_cart import ShoppingCart
 class TestExercise1_EmptyCart:
     """Start here! Remove @pytest.mark.skip one test at a time."""
     
-    @pytest.mark.skip(reason="Exercise 1.1 - Remove this line to start")
     def test_new_cart_is_empty(self):
         """A newly created cart should have no items."""
         cart = ShoppingCart()
