@@ -192,7 +192,6 @@ class TestExercise5_RemovingProducts:
         assert cart.contains(apple) == False
         assert cart.item_count() == 0
     
-    @pytest.mark.skip(reason="Exercise 5.4")
     def test_remove_more_than_available_removes_all(self):
         """Removing more than available should just remove all."""
         cart = ShoppingCart()

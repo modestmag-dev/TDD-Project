@@ -64,7 +64,7 @@ class ShoppingCart:
         """Removes a product from the cart (decreasing quantity or removing it entirely)."""
         self.items[product.name] -= quantity # Subtracts the quantity of the product by the specified quantity.
 
-        if self.items[product.name] == 0: # If the quantity of the product is less than or equal to 0, it is removed from the cart.
+        if self.items[product.name] <= 0: # If the quantity of the product is less than or equal to 0, it is removed from the cart.
             del self.items[product.name]
     
         self.total_cost -= product.price * quantity # Decreases the total cost by the price of the product times the quantity.
