@@ -127,7 +127,6 @@ class TestExercise4_Quantities:
         cart.add(apple, quantity=3)
         assert cart.item_count() == 3
     
-    @pytest.mark.skip(reason="Exercise 4.2")
     def test_total_reflects_quantity(self):
         """Total should account for quantities."""
         cart = ShoppingCart()

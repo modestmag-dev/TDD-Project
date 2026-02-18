@@ -49,7 +49,7 @@ class ShoppingCart:
         else:
             self.items[product.name] = quantity # Adds the product (with proper quantity) to cart if it is not there already.
 
-        self.total_cost += product.price # Adds the total cost by the price of the product.
+        self.total_cost += product.price * quantity # Adds the total cost by the price of the product multiplied by quantity.
         self.total_cost = round(self.total_cost, 2) # Rounds the total cost to 2 decimal spots (cents), just like real money.
 
     def contains(self, product: Product):
