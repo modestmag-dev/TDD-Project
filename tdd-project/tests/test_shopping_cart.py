@@ -232,7 +232,6 @@ class TestExercise6_Discounts:
         cart.apply_discount(10)
         assert cart.total() == 900.00
     
-    @pytest.mark.skip(reason="Exercise 6.2")
     def test_discount_applies_to_multiple_items(self):
         """Discount should apply to entire cart total."""
         cart = ShoppingCart()
